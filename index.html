@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecentralMesh - Bluetooth + IPFS Messaging</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>DecentralMesh</h1>
+            <p class="subtitle">Decentralized Messaging via Bluetooth + IPFS</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Connection Status Dashboard -->
+            <section class="status-dashboard">
+                <div class="status-card">
+                    <h3>Bluetooth Status</h3>
+                    <div class="status-indicator" id="bluetooth-status">
+                        <span class="status-dot" id="bluetooth-dot"></span>
+                        <span class="status-text" id="bluetooth-text">Disconnected</span>
+                    </div>
+                    <button class="btn btn--primary" id="scan-bluetooth">Scan Devices</button>
+                </div>
+                
+                <div class="status-card">
+                    <h3>IPFS Status</h3>
+                    <div class="status-indicator" id="ipfs-status">
+                        <span class="status-dot" id="ipfs-dot"></span>
+                        <span class="status-text" id="ipfs-text">Initializing...</span>
+                    </div>
+                    <div class="peer-count" id="peer-count">Peers: 0</div>
+                </div>
+
+                <div class="status-card">
+                    <h3>Network Health</h3>
+                    <div class="network-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Messages Sent:</span>
+                            <span class="stat-value" id="messages-sent">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Active Channels:</span>
+                            <span class="stat-value" id="active-channels">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bluetooth Device List -->
+            <section class="device-section">
+                <h3>Bluetooth Devices</h3>
+                <div class="device-list" id="device-list">
+                    <p class="empty-state">No devices discovered. Click "Scan Devices" to find nearby devices.</p>
+                </div>
+            </section>
+
+            <!-- Messaging Interface -->
+            <section class="messaging-section">
+                <div class="chat-header">
+                    <h3>Messages</h3>
+                    <div class="channel-indicators">
+                        <span class="channel-indicator bluetooth-channel" title="Bluetooth Available">BT</span>
+                        <span class="channel-indicator ipfs-channel" title="IPFS Available">IPFS</span>
+                    </div>
+                </div>
+                
+                <div class="chat-container" id="chat-container">
+                    <div class="message system-message">
+                        <div class="message-content">
+                            <p>Welcome to DecentralMesh! Messages will be routed through available channels.</p>
+                            <span class="message-time">System</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message-input-section">
+                    <div class="input-group">
+                        <input type="text" id="message-input" class="form-control" placeholder="Type your message...">
+                        <button class="btn btn--primary" id="send-message">Send</button>
+                    </div>
+                    <div class="routing-options">
+                        <label class="routing-option">
+                            <input type="radio" name="routing" value="auto" checked>
+                            <span>Auto Route</span>
+                        </label>
+                        <label class="routing-option">
+                            <input type="radio" name="routing" value="bluetooth">
+                            <span>Bluetooth Only</span>
+                        </label>
+                        <label class="routing-option">
+                            <input type="radio" name="routing" value="ipfs">
+                            <span>IPFS Only</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- IPFS Information -->
+            <section class="ipfs-info-section">
+                <h3>IPFS Node Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Peer ID:</label>
+                        <code id="peer-id">Initializing...</code>
+                    </div>
+                    <div class="info-item">
+                        <label>Connected Peers:</label>
+                        <div id="connected-peers">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Architecture Information -->
+            <section class="architecture-section">
+                <h3>How It Works</h3>
+                <div class="architecture-grid">
+                    <div class="arch-card">
+                        <h4>Bluetooth Layer</h4>
+                        <ul>
+                            <li>Direct device-to-device communication</li>
+                            <li>Works offline within proximity</li>
+                            <li>Low latency for nearby devices</li>
+                            <li>Web Bluetooth API with GATT protocol</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <h4>IPFS Layer</h4>
+                        <ul>
+                            <li>Decentralized peer-to-peer network</li>
+                            <li>Global message distribution</li>
+                            <li>Censorship resistant</li>
+                            <li>Content-addressed storage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="arch-card">
+                        <h4>Hybrid Benefits</h4>
+                        <ul>
+                            <li>No central server required</li>
+                            <li>Redundant communication paths</li>
+                            <li>Automatic failover between channels</li>
+                            <li>Enhanced privacy and security</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Compatibility Notice -->
+            <section class="compatibility-notice">
+                <h4>Browser Compatibility</h4>
+                <p>This application requires a modern browser with Web Bluetooth support (Chrome, Edge, or Opera) and must be served over HTTPS or localhost. IPFS functionality uses WebRTC for peer connections.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal hidden" id="loading-modal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p id="loading-text">Initializing...</p>
+        </div>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@helia/helia@4/dist/index.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@helia/unixfs@3/dist/index.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
